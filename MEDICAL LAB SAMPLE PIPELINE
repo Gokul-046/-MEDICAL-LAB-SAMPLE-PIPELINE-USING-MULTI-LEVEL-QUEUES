@@ -1,0 +1,65 @@
+#include <iostream>
+#include <queue>
+#include <string>
+using namespace std;
+
+struct Sample {
+    int id;
+    string patient;
+    string testType;
+};
+
+int main() {
+    queue<Sample> emergencyQueue;
+    queue<Sample> priorityQueue;
+    queue<Sample> normalQueue;
+
+    int choice;
+    int id = 1;
+
+    while (true) {
+        cout << "\n1.Add Emergency Sample\n2.Add Priority Sample\n3.Add Normal Sample\n4.Process Sample\n5.Exit\n";
+        cin >> choice;
+
+        if (choice == 1 || choice == 2 || choice == 3) {
+            Sample s;
+            s.id = id++;
+            cout << "Enter Patient Name: ";
+            cin >> s.patient;
+            cout << "Enter Test Type: ";
+            cin >> s.testType;
+
+            if (choice == 1)
+                emergencyQueue.push(s);
+            else if (choice == 2)
+                priorityQueue.push(s);
+            else
+                normalQueue.push(s);
+        }
+        else if (choice == 4) {
+            if (!emergencyQueue.empty()) {
+                Sample s = emergencyQueue.front();
+                emergencyQueue.pop();
+                cout << "Processing Emergency Sample ID " << s.id << " for " << s.patient << endl;
+            }
+            else if (!priorityQueue.empty()) {
+                Sample s = priorityQueue.front();
+                priorityQueue.pop();
+                cout << "Processing Priority Sample ID " << s.id << " for " << s.patient << endl;
+            }
+            else if (!normalQueue.empty()) {
+                Sample s = normalQueue.front();
+                normalQueue.pop();
+                cout << "Processing Normal Sample ID " << s.id << " for " << s.patient << endl;
+            }
+            else {
+                cout << "No samples to process\n";
+            }
+        }
+        else if (choice == 5) {
+            break;
+        }
+    }
+
+    return 0;
+}
